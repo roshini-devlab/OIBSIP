@@ -59,4 +59,4 @@ Created as part of the Oasis Infobyte Web Development & Designing Internship.
 
 ---
 
-**NovaSpace — Design beyond the ordinary.**
+**NovaSpace — Design beyond the ordinary
