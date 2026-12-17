@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>OPPORTUNITY OS | Career Command Center</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">O</div>
+          <div>
+            <h2>OPPORTUNITY<span>OS</span></h2>
+            <small>CAREER COMMAND CENTER</small>
+          </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+          <a href="#dashboard" class="nav-link active">◈ Dashboard</a>
+          <a href="#applications" class="nav-link">▤ Applications</a>
+          <a href="#roadmap" class="nav-link">⌁ Career Roadmap</a>
+          <a href="#skills" class="nav-link">✳ Skill Matrix</a>
+          <a href="#focus" class="nav-link">◷ Focus Studio</a>
+          <a href="#reminders" class="nav-link">♧ Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-card">
+            <span class="live-dot"></span>
+            <p>YOUR NEXT OPPORTUNITY IS CLOSER.</p>
+            <small>Stay consistent. Keep growing.</small>
+          </div>
+          <button id="themeToggle" class="theme-toggle">☼ Switch Theme</button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">THURSDAY, YOUR CAREER STARTS HERE</p>
+            <h1>Welcome to your <span>future.</span></h1>
+            <p class="subtitle">
+              Your personal space to plan, build and track your career.
+            </p>
+          </div>
+
+          <div class="top-actions">
+            <button
+              id="notificationBtn"
+              class="icon-btn"
+              aria-label="Notifications"
+            >
+              ♧
+            </button>
+            <div class="profile">
+              <div class="avatar">R</div>
+              <div>
+                <strong>My Workspace</strong>
+                <small>Career Explorer</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="welcome-banner">
+          <div>
+            <span class="banner-tag">✦ YOUR CAREER, REIMAGINED</span>
+            <h2>Dream big. Build skills.<br />Make your <span>move.</span></h2>
+            <p>Every small step today creates a bigger opportunity tomorrow.</p>
+            <a href="#applications" class="banner-btn">Explore Workspace ↗</a>
+          </div>
+          <div class="banner-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">✦</div>
+            <span class="float-tag tag-one">BUILD</span>
+            <span class="float-tag tag-two">GROW</span>
+            <span class="float-tag tag-three">ACHIEVE</span>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card purple-card">
+            <div class="stat-top"><span>Applications</span><span>↗</span></div>
+            <h2 id="totalApplications">0</h2>
+            <small>Total opportunities tracked</small>
+          </article>
+
+          <article class="stat-card cyan-card">
+            <div class="stat-top"><span>Interviews</span><span>◎</span></div>
+            <h2 id="totalInterviews">0</h2>
+            <small>Interview opportunities</small>
+          </article>
+
+          <article class="stat-card pink-card">
+            <div class="stat-top"><span>Skills Added</span><span>✳</span></div>
+            <h2 id="totalSkills">0</h2>
+            <small>Skills in your toolkit</small>
+          </article>
+
+          <article class="stat-card lime-card">
+            <div class="stat-top">
+              <span>Focus Sessions</span><span>◷</span>
+            </div>
+            <h2 id="totalSessions">0</h2>
+            <small>Sessions completed</small>
+          </article>
+        </section>
+
+        <section class="section-block" id="applications">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">OPPORTUNITY TRACKER</span>
+              <h2>Application <span>Pipeline</span></h2>
+            </div>
+            <button id="addApplicationBtn" class="primary-btn">
+              ＋ Add Application
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <input
+              type="search"
+              id="searchApplications"
+              placeholder="Search company or role..."
+            />
+            <select id="filterStatus">
+              <option value="all">All statuses</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="application-table">
+              <thead>
+                <tr>
+                  <th>COMPANY</th>
+                  <th>ROLE</th>
+                  <th>DATE</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="applicationList">
+                <tr class="empty-row">
+                  <td colspan="5">
+                    No applications yet. Add your first opportunity!
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button id="exportCsvBtn" class="secondary-btn">
+            ↓ Export Applications as CSV
+          </button>
+        </section>
+
+        <div class="two-column">
+          <section class="panel" id="roadmap">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">YOUR NEXT MILESTONES</span>
+                <h2>Career <span>Roadmap</span></h2>
+              </div>
+            </div>
+
+            <div class="roadmap-list" id="roadmapList">
+              <div class="roadmap-item">
+                <span class="roadmap-number">01</span>
+                <div>
+                  <strong>Master the Fundamentals</strong
+                  ><small>Strengthen programming basics</small>
+                </div>
+                <span class="roadmap-status">IN PROGRESS</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-number">02</span>
+                <div>
+                  <strong>Build Real Projects</strong
+                  ><small>Create a strong portfolio</small>
+                </div>
+                <span class="roadmap-status">UP NEXT</span>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-number">03</span>
+                <div>
+                  <strong>Prepare for Interviews</strong
+                  ><small>Practice technical questions</small>
+                </div>
+                <span class="roadmap-status">PLANNED</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="skills">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">PERSONAL DEVELOPMENT</span>
+                <h2>Skill <span>Matrix</span></h2>
+              </div>
+            </div>
+
+            <form id="skillForm" class="inline-form">
+              <input
+                type="text"
+                id="skillName"
+                placeholder="Add a skill..."
+                required
+              />
+              <button type="submit" class="small-btn">＋</button>
+            </form>
+
+            <div id="skillList" class="skill-list">
+              <p class="muted-text">
+                Add your skills to begin tracking your growth.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <div class="two-column">
+          <section class="panel focus-panel" id="focus">
+            <span class="eyebrow">DEEP WORK MODE</span>
+            <h2>Focus <span>Studio</span></h2>
+            <p class="muted-text">Give your goals your undivided attention.</p>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <div class="timer-controls">
+              <button id="startTimerBtn" class="primary-btn">▶ Start</button>
+              <button id="pauseTimerBtn" class="secondary-btn">Ⅱ Pause</button>
+              <button id="resetTimerBtn" class="secondary-btn">↺ Reset</button>
+            </div>
+
+            <p class="timer-note">One focused session at a time.</p>
+          </section>
+
+          <section class="panel" id="reminders">
+            <span class="eyebrow">DON'T MISS A MOMENT</span>
+            <h2>Upcoming <span>Reminders</span></h2>
+
+            <form id="reminderForm" class="reminder-form">
+              <input
+                type="text"
+                id="reminderTitle"
+                placeholder="Reminder title..."
+                required
+              />
+              <input type="date" id="reminderDate" required />
+              <button type="submit" class="small-btn">＋ Add</button>
+            </form>
+
+            <div id="reminderList" class="reminder-list">
+              <p class="muted-text">
+                Your upcoming reminders will appear here.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel notes-panel">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">THOUGHTS & IDEAS</span>
+              <h2>Career <span>Notebook</span></h2>
+            </div>
+            <span class="save-indicator" id="saveIndicator"
+              >● Auto-save enabled</span
+            >
+          </div>
+          <textarea
+            id="careerNotes"
+            placeholder="Write your career goals, interview preparation notes, project ideas and daily reflections..."
+          ></textarea>
+        </section>
+
+        <footer class="footer">
+          <p>
+            OPPORTUNITY OS <span>✦</span> Designed to turn ambition into action.
+          </p>
+          <small>BUILD YOUR FUTURE, ONE STEP AT A TIME.</small>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="modal-overlay" id="applicationModal">
+      <div class="modal">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">NEW OPPORTUNITY</span>
+            <h2>Add Application</h2>
+          </div>
+          <button id="closeModalBtn" class="close-btn" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <form id="applicationForm">
+          <label for="companyInput">Company Name</label>
+          <input
+            type="text"
+            id="companyInput"
+            placeholder="e.g. Google"
+            required
+          />
+
+          <label for="roleInput">Job Role</label>
+          <input
+            type="text"
+            id="roleInput"
+            placeholder="e.g. Software Developer Intern"
+            required
+          />
+
+          <label for="dateInput">Application Date</label>
+          <input type="date" id="dateInput" required />
+
+          <label for="statusInput">Application Status</label>
+          <select id="statusInput">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+
+          <button type="submit" class="primary-btn full-btn">
+            Save Application ↗
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
