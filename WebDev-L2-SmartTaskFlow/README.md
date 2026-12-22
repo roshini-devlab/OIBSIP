@@ -47,3 +47,21 @@ Smart TaskFlow was developed as a web development internship project to demonstr
 ## Author
 
 Developed as part of the Oasis Infobyte Web Development and Designing Internship (OIBSIP).
+
+## Project Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Light Mode
+
+![Light Mode](screenshots/light-mode.png)
+
+### Dark Mode
+
+![Dark Mode](screenshots/dark-mode.png)
+
+### Task Management
+
+![Task Management](screenshots/task-management.png)
