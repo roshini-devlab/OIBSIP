@@ -16,3 +16,24 @@ navMenu.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
   });
 });
+
+// ==============================
+// DAILY FOCUS PLANNER
+// ==============================
+
+const focusTasks = document.querySelectorAll(
+  ".focus-task input[type='checkbox']",
+);
+
+// Restore previously saved checklist progress
+const savedFocus = JSON.parse(localStorage.getItem("opportunityFocus") || "[]");
+
+focusTasks.forEach((checkbox, index) => {
+  checkbox.checked = savedFocus[index] === true;
+
+  checkbox.addEventListener("change", () => {
+    const currentFocus = Array.from(focusTasks).map((task) => task.checked);
+
+    localStorage.setItem("opportunityFocus", JSON.stringify(currentFocus));
+  });
+});

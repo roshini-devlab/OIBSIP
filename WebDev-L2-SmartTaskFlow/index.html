@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart TaskFlow | Work Smarter</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="assets/logo.png"
+            alt="Smart TaskFlow Logo"
+            class="brand-logo"
+          />
+          <div>
+            <h2>Smart<span>TaskFlow</span></h2>
+            <small>PLAN • ORGANIZE • ACHIEVE</small>
+          </div>
+        </div>
+
+        <p class="side-label">WORKSPACE</p>
+        <nav class="navigation">
+          <a href="#dashboard" class="nav-link active">▦ &nbsp; Overview</a>
+          <a href="#tasks" class="nav-link">✓ &nbsp; My Tasks</a>
+          <a href="#insights" class="nav-link">✧ &nbsp; Productivity Tips</a>
+        </nav>
+
+        <div class="focus-card">
+          <span class="focus-star">✦</span>
+          <h3>Your focus matters.</h3>
+          <p>Make progress every day. Small steps lead to big achievements.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          Your personal productivity space
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+            <h1>Make today count.</h1>
+            <p class="date-text" id="currentDate"></p>
+          </div>
+
+          <div class="top-actions">
+            <button class="theme-button" id="themeToggle" type="button">
+              <span id="themeIcon">☾</span>
+              <span id="themeLabel">Dark mode</span>
+            </button>
+            <div class="avatar">S</div>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero-content">
+            <span class="hero-tag">✦ YOUR DAILY RESET</span>
+            <h2>Turn your plans<br />into progress.</h2>
+            <p>
+              Stay organized, focus on your priorities, and celebrate every
+              little win.
+            </p>
+            <a href="#tasks" class="hero-link"
+              >Explore my tasks <span>→</span></a
+            >
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-check">✓</div>
+            <span class="sparkle sparkle-a">✦</span>
+            <span class="sparkle sparkle-b">✧</span>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total tasks</span><span class="stat-icon purple">▤</span>
+            </div>
+            <h2 id="totalCount">0</h2>
+            <small>Everything on your list</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Completed</span><span class="stat-icon green">✓</span>
+            </div>
+            <h2 id="completedCount">0</h2>
+            <small>Wins you have achieved</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Pending</span><span class="stat-icon orange">◷</span>
+            </div>
+            <h2 id="pendingCount">0</h2>
+            <small>Still to be accomplished</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Completion</span><span class="stat-icon blue">↗</span>
+            </div>
+            <h2 id="progressPercent">0%</h2>
+            <small>Your overall progress</small>
+          </article>
+        </section>
+
+        <section class="progress-card">
+          <div class="progress-heading">
+            <div>
+              <span class="section-kicker">KEEP MOVING FORWARD</span>
+              <h3>Your achievement tracker</h3>
+            </div>
+            <strong id="progressText">0% completed</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <section class="task-section" id="tasks">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">PLAN YOUR NEXT WIN</span>
+              <h2>Task management</h2>
+              <p>Capture your ideas, organize your day, and get things done.</p>
+            </div>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <div class="form-group task-name-group">
+              <label for="taskInput">What needs to be done?</label>
+              <input
+                id="taskInput"
+                type="text"
+                placeholder="e.g. Complete my web development project"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="categorySelect">Category</label>
+              <select id="categorySelect">
+                <option>Study</option>
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Project</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prioritySelect">Priority</label>
+              <select id="prioritySelect">
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dueDateInput">Due date</label>
+              <input id="dueDateInput" type="date" />
+            </div>
+
+            <button class="add-button" id="submitButton" type="submit">
+              + Add Task
+            </button>
+          </form>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span>⌕</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search tasks or categories..."
+              />
+            </div>
+            <select id="statusFilter" aria-label="Filter tasks by status">
+              <option value="All">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="priorityFilter" aria-label="Filter tasks by priority">
+              <option value="All">All priorities</option>
+              <option value="High">High priority</option>
+              <option value="Medium">Medium priority</option>
+              <option value="Low">Low priority</option>
+            </select>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✦</div>
+            <h3>Your next achievement starts here.</h3>
+            <p>Add a task above and take the first step.</p>
+          </div>
+        </section>
+
+        <section class="insights-section" id="insights">
+          <div class="section-heading">
+            <span class="section-kicker">A LITTLE DAILY INSPIRATION</span>
+            <h2>Make your workflow smarter</h2>
+            <p>Simple habits that can make your day more productive.</p>
+          </div>
+
+          <div class="tips-grid">
+            <article class="tip-card">
+              <span class="tip-icon mint-icon">01</span>
+              <h3>Start with your priority</h3>
+              <p>
+                Choose the most important task and give it your attention first.
+              </p>
+            </article>
+            <article class="tip-card">
+              <span class="tip-icon coral-icon">02</span>
+              <h3>Break it into steps</h3>
+              <p>
+                Turn a large goal into smaller actions that feel achievable.
+              </p>
+            </article>
+            <article class="tip-card">
+              <span class="tip-icon lavender-icon">03</span>
+              <h3>Celebrate progress</h3>
+              <p>
+                Every completed task is a step forward. Give yourself credit.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>Designed to help you do more with purpose. <span>✦</span></p>
+          <small>SMART TASKFLOW © 2026</small>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
