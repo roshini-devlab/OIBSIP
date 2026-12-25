@@ -1,0 +1,1269 @@
+/* =====================================
+   LEGACY / 1931
+   The Kalam Story
+   OIBSIP - Level 2 Task 2
+===================================== */
+
+:root {
+  --forest: #172b25;
+  --forest-light: #233b32;
+  --ivory: #ede6d5;
+  --terracotta: #c46b45;
+  --sage: #b9b99a;
+  --charcoal: #292b28;
+  --muted: #77786c;
+
+  --background: var(--ivory);
+  --text: var(--forest);
+  --surface: #e3dac7;
+
+  --heading: "Playfair Display", Georgia, serif;
+  --body: "DM Sans", sans-serif;
+}
+
+body.dark-theme {
+  --background: #14221d;
+  --text: #ede6d5;
+  --surface: #20352c;
+  --muted: #b9b99a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body);
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(23, 43, 37, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--background);
+}
+
+.brand {
+  font-family: var(--heading);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--terracotta);
+  font-family: var(--body);
+  font-size: 13px;
+  margin-left: 4px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#themeToggle {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  font-size: 20px;
+}
+
+.nav-button,
+.primary-button {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 13px 22px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+body.dark-theme .nav-button,
+body.dark-theme .primary-button {
+  background: var(--terracotta);
+  color: white;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+  background: var(--terracotta);
+  transform: translateY(-3px);
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 720px;
+  padding: 95px 10% 80px;
+  background: var(--forest);
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.eyebrow,
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--terracotta);
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 1.12;
+  font-weight: 500;
+  margin: 28px 0;
+}
+
+.hero h1 em,
+.story-grid h2 em,
+.journey-section h2 em,
+.achievements-section h2 em {
+  color: var(--terracotta);
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 420px;
+  line-height: 1.9;
+  font-size: 14px;
+  color: #d0d5c9;
+  margin-bottom: 35px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  background: var(--terracotta);
+  color: white;
+}
+
+.primary-button span {
+  font-size: 18px;
+}
+
+.hero-caption {
+  margin-top: 55px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sage);
+}
+
+/* PORTRAIT */
+
+.hero-visual {
+  position: relative;
+  max-width: 430px;
+  width: 100%;
+  margin: auto;
+}
+
+.portrait-frame {
+  width: 100%;
+  height: 490px;
+  border: 1px solid rgba(237, 230, 213, 0.4);
+  padding: 12px;
+  position: relative;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: sepia(15%);
+}
+
+.image-note {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--sage);
+}
+
+.orbit-text {
+  position: absolute;
+  right: -45px;
+  top: 50%;
+  transform: rotate(90deg);
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--sage);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--sage);
+}
+
+/* STORY SECTION */
+
+.story-section {
+  padding: 130px 12%;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 55px;
+}
+
+.story-grid h2,
+.journey-section h2,
+.achievements-section h2 {
+  font-family: var(--heading);
+  font-size: clamp(35px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.story-text {
+  padding-top: 10px;
+}
+
+.story-text p {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+/* JOURNEY */
+
+.journey-section {
+  background: var(--surface);
+  padding: 120px 12%;
+}
+
+.journey-section h2,
+.achievements-section h2 {
+  margin: 35px 0 65px;
+}
+
+.timeline {
+  border-left: 1px solid var(--terracotta);
+  margin-left: 15px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 35px;
+  padding: 0 0 55px 35px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+
+.timeline-year {
+  font-family: var(--heading);
+  font-size: 25px;
+  color: var(--terracotta);
+}
+
+.timeline-item h3 {
+  font-family: var(--heading);
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.timeline-item p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ACHIEVEMENTS */
+
+.achievements-section {
+  padding: 125px 10%;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.achievement-card {
+  min-height: 270px;
+  padding: 35px 28px;
+  background: var(--forest);
+  color: var(--ivory);
+  border-bottom: 4px solid var(--terracotta);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-10px);
+  background: var(--forest-light);
+}
+
+.achievement-card span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--sage);
+}
+
+.achievement-card h3 {
+  font-family: var(--heading);
+  font-size: 25px;
+  margin: 40px 0 15px;
+}
+
+.achievement-card p {
+  color: #d0d5c9;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* WISDOM */
+
+.wisdom-section {
+  background: var(--forest);
+  color: var(--ivory);
+  text-align: center;
+  padding: 120px 15%;
+}
+
+.quote-mark {
+  font-family: var(--heading);
+  font-size: 100px;
+  color: var(--terracotta);
+  height: 80px;
+}
+
+.wisdom-section blockquote {
+  font-family: var(--heading);
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.5;
+  margin: 25px 0 35px;
+}
+
+.quote-author {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--sage);
+}
+
+/* FOOTER */
+
+.footer {
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding: 65px 10% 25px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer p {
+  color: var(--sage);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+.back-top {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.copyright {
+  width: 100%;
+  border-top: 1px solid #555;
+  padding-top: 25px;
+  margin-top: 30px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 80px 7%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .portrait-frame {
+    height: 400px;
+  }
+
+  .story-section,
+  .journey-section {
+    padding: 90px 8%;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    height: auto;
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 6%;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 75px 8% 90px;
+  }
+
+  .hero-visual {
+    max-width: 340px;
+    margin-top: 25px;
+  }
+
+  .portrait-frame {
+    height: 400px;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+    left: 8%;
+    right: 8%;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .story-section,
+  .journey-section {
+    padding: 80px 8%;
+  }
+
+  .timeline-item {
+    grid-template-columns: 75px 1fr;
+    gap: 15px;
+    padding-left: 25px;
+  }
+
+  .timeline-year {
+    font-size: 20px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievements-section {
+    padding: 85px 8%;
+  }
+
+  .wisdom-section {
+    padding: 90px 8%;
+  }
+
+  .footer {
+    padding: 50px 8% 25px;
+  }
+}
+
+/* LEGACY BRAND IDENTITY */
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 1px;
+}
+
+.brand-main {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.brand-year {
+  color: #c46b45;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand:hover {
+  opacity: 0.75;
+}
+
+/* INTERACTIVE QUOTE BUTTON */
+
+.quote-button {
+  margin-top: 35px;
+  padding: 15px 25px;
+  border: 1px solid #c46b45;
+  background: transparent;
+  color: #ede6d5;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+}
+
+.quote-button:hover {
+  background: #c46b45;
+  transform: translateY(-4px);
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator {
+  position: absolute;
+  right: 4%;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--sage);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 55px;
+  background: var(--terracotta);
+  transform-origin: top;
+  animation: scrollMove 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollMove {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* =================================
+   INTERACTIVE LEGACY TIMELINE
+================================= */
+
+.timeline {
+  position: relative;
+  border-left: 2px solid rgba(196, 107, 69, 0.35);
+}
+
+.timeline-item {
+  margin-left: 0;
+  padding: 25px 25px 35px 35px;
+  border-radius: 8px;
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease;
+}
+
+.timeline-item:hover {
+  background: rgba(196, 107, 69, 0.09);
+  transform: translateX(10px);
+}
+
+.timeline-item::before {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.timeline-item:hover::before {
+  transform: scale(1.6);
+  box-shadow: 0 0 15px rgba(196, 107, 69, 0.6);
+}
+
+.timeline-year {
+  transition: letter-spacing 0.3s ease;
+}
+
+.timeline-item:hover .timeline-year {
+  letter-spacing: 3px;
+}
+
+.timeline-item h3 {
+  transition: color 0.3s ease;
+}
+
+.timeline-item:hover h3 {
+  color: var(--terracotta);
+}
+
+/* =================================
+   EXPANDED CONTENT SECTIONS
+================================= */
+
+.scientist-section,
+.books-section {
+  padding: 120px 10%;
+}
+
+.content-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 60px;
+  align-items: end;
+  margin: 45px 0 55px;
+}
+
+.content-heading h2,
+.books-section h2,
+.human-content h2 {
+  font-family: var(--heading);
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.content-heading h2 em,
+.human-content h2 em,
+.books-section h2 em {
+  color: var(--terracotta);
+}
+
+.content-heading p,
+.books-intro {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.scientist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.detail-card {
+  padding: 35px 28px;
+  background: var(--surface);
+  border-top: 3px solid var(--terracotta);
+  transition: transform 0.3s;
+}
+
+.detail-card:hover {
+  transform: translateY(-8px);
+}
+
+.card-number,
+.book-index {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--terracotta);
+}
+
+.detail-card h3,
+.book-card h3 {
+  font-family: var(--heading);
+  font-size: 24px;
+  margin: 30px 0 15px;
+}
+
+.detail-card p,
+.book-card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* HUMAN SECTION */
+
+.human-section {
+  padding: 120px 10%;
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.human-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  margin-top: 55px;
+}
+
+.small-label {
+  color: var(--sage);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.human-description p {
+  font-size: 14px;
+  line-height: 2;
+  color: #d0d5c9;
+  margin-bottom: 22px;
+}
+
+.human-highlight {
+  border-left: 3px solid var(--terracotta);
+  padding: 20px;
+  margin-top: 30px;
+  font-family: var(--heading);
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--sage);
+}
+
+/* BOOKS SECTION */
+
+.books-intro {
+  max-width: 550px;
+  margin: 25px 0 55px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.book-card {
+  min-width: 0;
+}
+
+.book-cover {
+  height: 245px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f5ebd8;
+  box-shadow: 5px 8px 15px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s;
+}
+
+.book-cover:hover {
+  transform: translateY(-10px) rotate(-2deg);
+}
+
+.book-cover span {
+  font-family: var(--heading);
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.book-cover small {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.cover-one {
+  background: #395b48;
+}
+
+.cover-two {
+  background: #9a543b;
+}
+
+.cover-three {
+  background: #344c55;
+}
+
+.cover-four {
+  background: #777553;
+}
+
+.book-card h3 {
+  font-size: 20px;
+  margin: 25px 0 10px;
+}
+
+@media (max-width: 850px) {
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .scientist-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .human-content,
+  .content-heading {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .scientist-section,
+  .books-section,
+  .human-section {
+    padding: 80px 7%;
+  }
+
+  .scientist-grid,
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-cover {
+    height: 280px;
+  }
+}
+/* AWARDS SECTION */
+.awards-section {
+  padding: 110px 8%;
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 55px;
+}
+
+.award-card {
+  position: relative;
+  padding: 35px 28px;
+  min-height: 290px;
+  border: 1px solid rgba(23, 43, 37, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.award-card:hover {
+  transform: translateY(-9px);
+  background: #fffaf0;
+}
+
+.award-year {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--terracotta);
+}
+
+.award-symbol {
+  font-size: 36px;
+  margin: 28px 0 15px;
+  color: var(--terracotta);
+}
+
+.award-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.award-card p {
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.award-level {
+  display: inline-block;
+  margin-top: 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--terracotta);
+}
+
+@media (max-width: 768px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .awards-section {
+    padding: 75px 6%;
+  }
+}
+
+/* AWARDS & RECOGNITION */
+.awards-section {
+  padding: 110px 8%;
+  background: var(--forest, #172b25);
+  color: var(--ivory, #ede6d5);
+}
+
+.awards-section .content-heading {
+  max-width: 650px;
+  margin-bottom: 55px;
+}
+
+.awards-section .content-heading h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.awards-section .content-heading h2 em {
+  color: #c46b45;
+}
+
+.awards-section .content-heading > p:last-child {
+  color: #c6c9be;
+  line-height: 1.8;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.award-card {
+  position: relative;
+  padding: 35px 28px;
+  min-height: 290px;
+  border: 1px solid rgba(237, 230, 213, 0.2);
+  background: rgba(255, 255, 255, 0.035);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.award-card:hover {
+  transform: translateY(-9px);
+  background: rgba(196, 107, 69, 0.12);
+}
+
+.award-year {
+  color: #c46b45;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.award-symbol {
+  font-size: 38px;
+  margin: 28px 0 15px;
+  color: #c46b45;
+}
+
+.award-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.award-card p {
+  color: #c6c9be;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.award-rank {
+  display: block;
+  margin-top: 25px;
+  color: #b9b99a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 768px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .awards-section {
+    padding: 75px 6%;
+  }
+}
+
+/* SOURCES & REFERENCES */
+.references-section {
+  padding: 100px 8%;
+  background: var(--ivory, #ede6d5);
+  color: var(--forest, #172b25);
+}
+
+.references-section .content-heading {
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+.references-section .content-heading h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.references-section .content-heading h2 em {
+  color: #c46b45;
+}
+
+.references-section .content-heading > p:last-child {
+  line-height: 1.8;
+  opacity: 0.75;
+}
+
+.reference-list {
+  border-top: 1px solid rgba(23, 43, 37, 0.25);
+}
+
+.reference-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px 10px;
+  border-bottom: 1px solid rgba(23, 43, 37, 0.25);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    padding 0.3s,
+    background 0.3s;
+}
+
+.reference-item:hover {
+  padding-left: 22px;
+  background: rgba(196, 107, 69, 0.08);
+}
+
+.reference-number {
+  color: #c46b45;
+  font-size: 13px;
+}
+
+.reference-item span:nth-child(2) {
+  flex: 1;
+}
+
+.reference-item strong,
+.reference-item small {
+  display: block;
+}
+
+.reference-item strong {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+.reference-item small {
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+.reference-arrow {
+  font-size: 22px;
+  color: #c46b45;
+}
+
+@media (max-width: 600px) {
+  .references-section {
+    padding: 70px 6%;
+  }
+
+  .reference-item {
+    gap: 12px;
+  }
+
+  .reference-item strong {
+    font-size: 16px;
+  }
+}
+
+/* RESPONSIVE NAVIGATION & LAYOUT */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .awards-grid,
+  .scientist-grid,
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  nav,
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-section,
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-visual {
+    max-width: 100%;
+  }
+
+  .awards-grid,
+  .scientist-grid,
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-section,
+  .timeline-section,
+  .scientist-section,
+  .human-section,
+  .books-section,
+  .wisdom-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .reference-item {
+    align-items: flex-start;
+  }
+}
+
+/* BACK TO TOP BUTTON */
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #c46b45;
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: 0.3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #172b25;
+  transform: translateY(-5px);
+}
